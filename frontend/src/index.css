@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Rajdhani", "Inter", system-ui, sans-serif;
+  --color-val-red: #FF4655;
+  --color-val-red-hover: #FF5D6A;
+  --color-val-bg: #0F1923;
+  --color-val-surface: #16212C;
+  --color-val-card: #1A2633;
+  --color-val-border: #263646;
+  --color-val-light: #ECE8E1;
+  --color-val-muted: #8FA3B5;
+}
+
+html,
+body,
+#root {
+  min-height: 100vh;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-val-bg);
+  color: var(--color-val-light);
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.val-chamfer {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+
+.val-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
