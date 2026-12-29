@@ -12,8 +12,8 @@ async function startServer() {
   const io = initSocketIO(server);
   app.set('io', io);
 
-  server.listen(env.port, () => {
-    console.log(`Server listening on http://localhost:${env.port} (${env.nodeEnv})`);
+  server.listen(env.port, '0.0.0.0', () => {
+    console.log(`Server listening on http://0.0.0.0:${env.port} (${env.nodeEnv})`);
   });
 
   const shutdown = (signal) => {
