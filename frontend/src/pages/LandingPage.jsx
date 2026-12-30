@@ -2,12 +2,10 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   CheckCircle2,
-  Cloud,
   Crosshair,
   Globe,
   Lock,
   Radio,
-  Shield,
   ShieldCheck,
   Users,
   Zap,
@@ -18,8 +16,8 @@ const roleCards = [
     role: 'DUELIST',
     tagline: 'Entry fraggers who create space and take first contact.',
     agents: ['Jett', 'Reyna', 'Raze', 'Neon'],
-    icon: Crosshair,
-    accent: 'text-[#FF4655]',
+    featuredAgent: 'Jett',
+    image: '/images/valorant-jett-wallpaper.png',
     badgeClass: 'border-[#FF4655]/40 bg-[#FF4655]/15 text-[#FF9CA5]',
     glowClass: 'group-hover:shadow-[#FF4655]/15',
   },
@@ -27,8 +25,8 @@ const roleCards = [
     role: 'CONTROLLER',
     tagline: 'Map architects who smoke sightlines and control tempo.',
     agents: ['Omen', 'Clove', 'Viper', 'Astra'],
-    icon: Cloud,
-    accent: 'text-violet-300',
+    featuredAgent: 'Clove',
+    image: '/images/valorant-clove-wallpaper.jpg',
     badgeClass: 'border-violet-400/40 bg-violet-500/15 text-violet-200',
     glowClass: 'group-hover:shadow-violet-500/15',
   },
@@ -36,8 +34,8 @@ const roleCards = [
     role: 'SENTINEL',
     tagline: 'Site anchors who lock down flanks and clutch post-plants.',
     agents: ['Cypher', 'Killjoy', 'Sage', 'Vyse'],
-    icon: Shield,
-    accent: 'text-[#ECE8E1]',
+    featuredAgent: 'Chamber',
+    image: '/images/valorant-chamber-wallpaper.png',
     badgeClass: 'border-white/25 bg-white/10 text-[#ECE8E1]',
     glowClass: 'group-hover:shadow-white/10',
   },
@@ -180,28 +178,27 @@ export function LandingPage() {
 
         <div className="grid gap-5 md:grid-cols-3">
           {roleCards.map((card) => {
-            const Icon = card.icon;
             return (
               <article
                 key={card.role}
                 className={`group relative overflow-hidden rounded-sm border border-[#263646] bg-[#16212C] shadow-xl transition duration-300 hover:border-[#FF4655]/50 ${card.glowClass}`}
               >
-                <div className="relative flex aspect-[3/4] w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#1A2633] via-[#16212C] to-[#0F1923] p-6">
-                  <div className="pointer-events-none absolute inset-0 val-grid-bg opacity-40" />
-                  <div className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full border border-white/5" />
-                  <div className="pointer-events-none absolute -top-12 -right-12 h-40 w-40 rounded-full border border-white/5" />
-                  <div className="relative flex flex-1 items-center justify-center">
-                    <Icon
-                      className={`h-24 w-24 transition duration-300 group-hover:scale-110 ${card.accent}`}
-                      strokeWidth={1}
-                    />
-                  </div>
-                  <div className="relative">
+                <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#0F1923]">
+                  <img
+                    src={card.image}
+                    alt={`${card.featuredAgent} in official VALORANT artwork`}
+                    className="absolute inset-0 h-full w-full object-cover object-center transition duration-500 group-hover:scale-105"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0F1923] via-[#0F1923]/50 to-[#0F1923]/5" />
+                  <div className="relative flex h-full flex-col justify-end p-6">
                     <span
                       className={`inline-block rounded-sm border px-2.5 py-0.5 text-[10px] font-bold tracking-[0.2em] uppercase ${card.badgeClass}`}
                     >
                       {card.role}
                     </span>
+                    <h3 className="font-display mt-3 text-3xl font-bold tracking-wide text-white">
+                      {card.featuredAgent}
+                    </h3>
                     <p className="mt-2.5 text-sm leading-relaxed text-[#E2E8F0]">{card.tagline}</p>
 
                     <div className="mt-4 flex flex-wrap gap-1.5">
