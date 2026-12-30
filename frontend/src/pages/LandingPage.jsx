@@ -2,12 +2,13 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   CheckCircle2,
+  Cloud,
   Crosshair,
   Globe,
   Lock,
   Radio,
+  Shield,
   ShieldCheck,
-  Sparkles,
   Users,
   Zap,
 } from 'lucide-react';
@@ -17,31 +18,28 @@ const roleCards = [
     role: 'DUELIST',
     tagline: 'Entry fraggers who create space and take first contact.',
     agents: ['Jett', 'Reyna', 'Raze', 'Neon'],
-    image: '/images/role-duelist.jpg',
-    accentBar: 'bg-rose-500',
-    badgeClass: 'border-rose-500/40 bg-rose-500/15 text-rose-200',
-    hoverBorder: 'hover:border-rose-500/70',
-    glowClass: 'group-hover:shadow-rose-500/20',
+    icon: Crosshair,
+    accent: 'text-[#FF4655]',
+    badgeClass: 'border-[#FF4655]/40 bg-[#FF4655]/15 text-[#FF9CA5]',
+    glowClass: 'group-hover:shadow-[#FF4655]/15',
   },
   {
     role: 'CONTROLLER',
     tagline: 'Map architects who smoke sightlines and control tempo.',
     agents: ['Omen', 'Clove', 'Viper', 'Astra'],
-    image: '/images/role-controller.jpg',
-    accentBar: 'bg-violet-500',
-    badgeClass: 'border-violet-500/40 bg-violet-500/15 text-violet-200',
-    hoverBorder: 'hover:border-violet-500/70',
-    glowClass: 'group-hover:shadow-violet-500/20',
+    icon: Cloud,
+    accent: 'text-violet-300',
+    badgeClass: 'border-violet-400/40 bg-violet-500/15 text-violet-200',
+    glowClass: 'group-hover:shadow-violet-500/15',
   },
   {
     role: 'SENTINEL',
     tagline: 'Site anchors who lock down flanks and clutch post-plants.',
     agents: ['Cypher', 'Killjoy', 'Sage', 'Vyse'],
-    image: '/images/role-sentinel.jpg',
-    accentBar: 'bg-emerald-500',
-    badgeClass: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200',
-    hoverBorder: 'hover:border-emerald-500/70',
-    glowClass: 'group-hover:shadow-emerald-500/20',
+    icon: Shield,
+    accent: 'text-[#ECE8E1]',
+    badgeClass: 'border-white/25 bg-white/10 text-[#ECE8E1]',
+    glowClass: 'group-hover:shadow-white/10',
   },
 ];
 
@@ -90,7 +88,7 @@ const highlights = [
   { icon: Globe, label: '22 Global Servers' },
   { icon: Users, label: 'All 5 Roles & Flex' },
   { icon: Lock, label: 'Private Party Codes' },
-  { icon: Sparkles, label: 'Live Socket.IO Feed' },
+  { icon: Radio, label: 'Live Socket.IO Feed' },
 ];
 
 export function LandingPage() {
@@ -99,20 +97,20 @@ export function LandingPage() {
       {/* ─── FULL-BLEED CINEMATIC HERO ─── */}
       <section className="relative min-h-[calc(100vh-64px)] border-b border-[#263646] lg:min-h-[680px]">
         <img
-          src="/images/hero-banner.jpg"
-          alt="Tactical futuristic shooter agents in a dark crimson arena"
+          src="/images/valorant-iso-wallpaper.png"
+          alt="Official VALORANT Iso wallpaper"
           className="absolute inset-0 h-full w-full object-cover object-[72%_20%]"
         />
 
-        {/* Directional dark scrims for razor-sharp contrast */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0F1923] via-[#0F1923]/88 to-[#0F1923]/15" />
+        {/* Dark scrims keep the wallpaper legible behind the headline. */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0F1923] via-[#0F1923]/85 to-[#0F1923]/20" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0F1923] via-transparent to-[#0F1923]/40" />
-        <div className="pointer-events-none val-grid-bg absolute inset-0 opacity-60" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-violet-950/25" />
 
         <div className="relative mx-auto flex min-h-[calc(100vh-64px)] max-w-6xl flex-col justify-center px-4 py-20 sm:px-6 lg:min-h-[680px]">
           <div className="max-w-xl">
             <div className="mb-5 inline-flex items-center gap-2 rounded-sm border border-[#FF4655]/40 bg-[#0F1923]/75 px-3.5 py-1.5 backdrop-blur-sm">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+              <span className="h-2 w-2 animate-pulse rounded-full bg-violet-300" />
               <span className="text-[11px] font-semibold tracking-[0.2em] text-[#ECE8E1] uppercase">
                 Live Squad Finder · Real-Time LFG
               </span>
@@ -181,53 +179,53 @@ export function LandingPage() {
         </div>
 
         <div className="grid gap-5 md:grid-cols-3">
-          {roleCards.map((card) => (
-            <article
-              key={card.role}
-              className={`group relative overflow-hidden rounded-sm border border-[#263646] bg-[#16212C] shadow-xl transition duration-300 ${card.hoverBorder} ${card.glowClass}`}
-            >
-              <div className="relative aspect-[3/4] w-full overflow-hidden">
-                <img
-                  src={card.image}
-                  alt={`${card.role} tactical operative artwork`}
-                  className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0F1923] via-[#0F1923]/35 to-transparent" />
-                <div className={`absolute top-0 left-0 h-1 w-full ${card.accentBar}`} />
+          {roleCards.map((card) => {
+            const Icon = card.icon;
+            return (
+              <article
+                key={card.role}
+                className={`group relative overflow-hidden rounded-sm border border-[#263646] bg-[#16212C] shadow-xl transition duration-300 hover:border-[#FF4655]/50 ${card.glowClass}`}
+              >
+                <div className="relative flex aspect-[3/4] w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#1A2633] via-[#16212C] to-[#0F1923] p-6">
+                  <div className="pointer-events-none absolute inset-0 val-grid-bg opacity-40" />
+                  <div className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full border border-white/5" />
+                  <div className="pointer-events-none absolute -top-12 -right-12 h-40 w-40 rounded-full border border-white/5" />
+                  <div className="relative flex flex-1 items-center justify-center">
+                    <Icon
+                      className={`h-24 w-24 transition duration-300 group-hover:scale-110 ${card.accent}`}
+                      strokeWidth={1}
+                    />
+                  </div>
+                  <div className="relative">
+                    <span
+                      className={`inline-block rounded-sm border px-2.5 py-0.5 text-[10px] font-bold tracking-[0.2em] uppercase ${card.badgeClass}`}
+                    >
+                      {card.role}
+                    </span>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#E2E8F0]">{card.tagline}</p>
 
-                <div className="absolute inset-x-0 bottom-0 p-6">
-                  <span
-                    className={`inline-block rounded-sm border px-2.5 py-0.5 text-[10px] font-bold tracking-[0.2em] uppercase ${card.badgeClass}`}
-                  >
-                    {card.role}
-                  </span>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#E2E8F0]">{card.tagline}</p>
-
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {card.agents.map((agent) => (
-                      <span
-                        key={agent}
-                        className="rounded-sm border border-white/15 bg-[#0F1923]/75 px-2.5 py-0.5 text-xs font-medium text-[#ECE8E1] backdrop-blur-xs"
-                      >
-                        {agent}
-                      </span>
-                    ))}
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {card.agents.map((agent) => (
+                        <span
+                          key={agent}
+                          className="rounded-sm border border-white/15 bg-[#0F1923]/75 px-2.5 py-0.5 text-xs font-medium text-[#ECE8E1] backdrop-blur-xs"
+                        >
+                          {agent}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </section>
 
       {/* ─── ARENA SHOWCASE + HOW IT WORKS ─── */}
       <section className="relative overflow-hidden border-y border-[#263646]">
-        <img
-          src="/images/arena-map.jpg"
-          alt="Stylized tactical shooter courtyard map at dusk"
-          className="absolute inset-0 h-full w-full object-cover object-center"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0F1923]/96 via-[#0F1923]/88 to-[#0F1923]/75" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_35%,rgba(139,92,246,0.2),transparent_45%),radial-gradient(ellipse_at_0%_100%,rgba(255,70,85,0.15),transparent_45%)]" />
+        <div className="pointer-events-none val-grid-bg absolute inset-0 opacity-40" />
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2">
           <div>
@@ -261,11 +259,11 @@ export function LandingPage() {
           {/* Stylized Mock Card Preview */}
           <div className="flex justify-center lg:justify-end">
             <div className="w-full max-w-md overflow-hidden rounded-sm border border-[#3D5268] bg-[#16212C]/92 shadow-2xl backdrop-blur-md">
-              <div className="h-1 w-full bg-gradient-to-r from-[#FF4655] via-emerald-400 to-transparent" />
+              <div className="h-1 w-full bg-gradient-to-r from-[#FF4655] via-violet-400 to-transparent" />
               <div className="p-6">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 rounded-sm border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-emerald-300 uppercase">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                  <span className="inline-flex items-center gap-1.5 rounded-sm border border-violet-400/40 bg-violet-500/15 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-violet-200 uppercase">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-violet-300" />
                     Live Example
                   </span>
                   <span className="rounded-sm border border-[#FF4655]/40 bg-[#FF4655]/15 px-2.5 py-0.5 text-xs font-bold text-[#FF8C96]">
@@ -281,7 +279,7 @@ export function LandingPage() {
                 </p>
 
                 <div className="mt-4 flex flex-wrap gap-2 text-xs">
-                  <span className="rounded-sm border border-emerald-400/50 bg-emerald-500/15 px-2.5 py-1 font-semibold text-emerald-200">
+                  <span className="rounded-sm border border-violet-400/40 bg-violet-500/15 px-2.5 py-1 font-semibold text-violet-200">
                     Ascendant 1 – 3
                   </span>
                   <span className="rounded-sm border border-violet-400/40 bg-violet-500/15 px-2.5 py-1 font-semibold text-violet-200">
@@ -292,9 +290,9 @@ export function LandingPage() {
                   </span>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between gap-3 rounded-sm border border-emerald-500/50 bg-emerald-500/15 px-4 py-3">
+                <div className="mt-5 flex items-center justify-between gap-3 rounded-sm border border-violet-400/40 bg-violet-500/10 px-4 py-3">
                   <div>
-                    <p className="inline-flex items-center gap-1 text-[10px] font-semibold tracking-wider text-emerald-300 uppercase">
+                    <p className="inline-flex items-center gap-1 text-[10px] font-semibold tracking-wider text-violet-200 uppercase">
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       Request Accepted · Party Code
                     </p>
@@ -302,7 +300,7 @@ export function LandingPage() {
                       VLF-842
                     </p>
                   </div>
-                  <span className="rounded-sm bg-emerald-600 px-3 py-1.5 text-[11px] font-bold tracking-wider text-white uppercase">
+                  <span className="rounded-sm bg-violet-600 px-3 py-1.5 text-[11px] font-bold tracking-wider text-white uppercase">
                     Ready
                   </span>
                 </div>
@@ -390,6 +388,16 @@ export function LandingPage() {
           </div>
           <p className="text-center">
             Fan-made teammate finder project. Not endorsed by or affiliated with Riot Games.
+            {' '}Wallpaper artwork from the{' '}
+            <a
+              href="https://playvalorant.com/en-us/media/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-[#A78BFA] underline-offset-2 hover:underline"
+            >
+              official VALORANT media library
+            </a>
+            .
           </p>
         </div>
       </footer>
